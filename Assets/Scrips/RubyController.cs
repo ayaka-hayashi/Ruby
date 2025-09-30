@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.WSA;
 public class RubyController : MonoBehaviour
 {
-    public float speed=3.0f;
+    public float speed = 3.0f;
 
-    public int maxHealth=5;
+    public int maxHealth = 5;
     int currentHealth;
-    public int health{get{ return currentHealth; }}
+    public int health { get { return currentHealth; } }
     public float timeInvincible = 2.0f;
     bool isInvincible;
     float invincibleTimer;
@@ -14,6 +15,8 @@ public class RubyController : MonoBehaviour
 
     Animator anim;
     Vector2 lookDirection = new Vector2(1f, 0);
+
+    public GameObject prefab;
 
     void Start()
     {
@@ -49,8 +52,13 @@ public class RubyController : MonoBehaviour
                 isInvincible = false;
             }
         }
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            Launch();
+        }
     }
-    public void ChangeHealth(int amount){
+    public void ChangeHealth(int amount)
+    {
         if (amount < 0)
         {
             if (isInvincible) return;
@@ -58,7 +66,18 @@ public class RubyController : MonoBehaviour
             invincibleTimer = timeInvincible;
             anim.SetTrigger("Hit");
         }
-        currentHealth = Mathf.Clamp(currentHealth + amount,0,maxHealth);
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
         Debug.Log(currentHealth + "/" + maxHealth);
+    }
+
+    void Launch()
+    {
+        GameObject cogBullet = Instantiate(prefab,
+        rb.position + Vector2.up * 0.5f,
+        Quaternion.identity);
+
+        CogBulletController cogCon = cogBullet.GetComponent<CogBulletController>();
+        cogCon.Launch(lookDirection, 5f);
+        anim.SetTrigger("Launch");
     }
 }

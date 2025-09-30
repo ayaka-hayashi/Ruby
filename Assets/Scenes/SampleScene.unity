@@ -721,7 +721,7 @@ GameObject:
   - component: {fileID: 2135033073}
   - component: {fileID: 2135033075}
   - component: {fileID: 2135033074}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3667,6 +3667,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ruby_0
       objectReference: {fileID: 0}
+    - target: {fileID: 2777808288168908067, guid: b93132ebd803718488a5cd7e84bc35b2, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7509598837027600111, guid: b93132ebd803718488a5cd7e84bc35b2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3707,6 +3711,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9207632820141102172, guid: b93132ebd803718488a5cd7e84bc35b2, type: 3}
+      propertyPath: prefab
+      value: 
+      objectReference: {fileID: 60873054208614653, guid: 5f2c8555b15891d4da21e7be87d04bc6, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
